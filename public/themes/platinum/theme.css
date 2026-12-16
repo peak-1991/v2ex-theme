@@ -491,7 +491,19 @@ body { min-width: 0 !important; font-family: var(--vp-ui) !important; }
   box-shadow: var(--vp-sunken);
 }
 #Wrapper :is(.topic_content, .reply_content) pre > code { background: transparent; }
-#Wrapper :is(.topic_content, .reply_content) blockquote { border-inline-start-color: var(--vp-shade); }
+/* Topic quotes are `.topic_content > .markdown_body > blockquote`. V2EX only
+   paints a bar on reply and composer quotes, so color alone leaves the
+   browser's 40px side margins and no rule. */
+#Wrapper :is(.topic_content, .reply_content) blockquote {
+  margin: .65em 0;
+  padding: .2em .9em;
+  border: 0;
+  border-inline-start: 3px solid var(--vp-quiet);
+  background: var(--vp-field);
+  color: var(--vp-ink);
+}
+#Wrapper :is(.topic_content, .reply_content) blockquote > :first-child { margin-top: 0; }
+#Wrapper :is(.topic_content, .reply_content) blockquote > :last-child { margin-bottom: 0; }
 #Wrapper :is(.topic_buttons, .inner.buttons, .cell.buttons) {
   background: var(--vp-chrome);
   border-top: 1px solid var(--vp-edge);

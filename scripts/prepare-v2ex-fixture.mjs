@@ -91,6 +91,10 @@ const SAMPLE_TOPIC_PARAGRAPHS = [
   '目前已经在首页、帖子详情和设置页几个高频页面上跑了一轮对照测试，欢迎大家体验后反馈在暗色模式、高分屏或者不同字号下的显示效果。',
 ]
 
+// Mirrors a third-party Markdown quote: `.topic_content > .markdown_body > blockquote > p`.
+// V2EX styles that bar only inside replies and the composer, not the topic body.
+const SAMPLE_TOPIC_QUOTE = '把视线留在正文上，比给每个模块都加上装饰更重要。'
+
 const SAMPLE_REPLIES = [
   '这个思路很清爽，尤其是边框和留白的比例看着很舒服。',
   '感谢分享！刚在本地试了一下，长文阅读体验确实提升明显。',
@@ -203,11 +207,22 @@ function redactContent(doc, sceneKey) {
 
     for (const body of doc.querySelectorAll('#Main .topic_content')) {
       body.textContent = ''
-      for (const para of SAMPLE_TOPIC_PARAGRAPHS) {
+      const markdown = doc.createElement('div')
+      markdown.className = 'markdown_body'
+      const [lead, ...rest] = SAMPLE_TOPIC_PARAGRAPHS
+      const leadParagraph = doc.createElement('p')
+      leadParagraph.textContent = lead
+      const quote = doc.createElement('blockquote')
+      const quoteParagraph = doc.createElement('p')
+      quoteParagraph.textContent = SAMPLE_TOPIC_QUOTE
+      quote.append(quoteParagraph)
+      markdown.append(leadParagraph, quote)
+      for (const para of rest) {
         const p = doc.createElement('p')
         p.textContent = para
-        body.append(p)
+        markdown.append(p)
       }
+      body.append(markdown)
     }
 
     let replyIdx = 0

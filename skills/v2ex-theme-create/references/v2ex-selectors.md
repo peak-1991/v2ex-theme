@@ -94,7 +94,7 @@ Use `:root:root` to beat V2EX's base `:root` rules cleanly without spamming `!im
 
 - **Topic header**: `#Wrapper .box > .header:has(h1)`, `#Wrapper .header h1`.
 - **Post body & replies**: `#Wrapper .topic_content`, `#Wrapper .reply_content`, `#Wrapper #topic-replies a.dark:any-link`.
-- **Rich text inside posts**: `#Wrapper :is(.topic_content, .reply_content) :is(pre, code, kbd)`, `blockquote`, `a:any-link`. Ensure `pre` has `box-sizing: border-box; max-width: 100%; overflow: auto;` so long code blocks never push horizontal scroll.
+- **Rich text inside posts**: `#Wrapper :is(.topic_content, .reply_content) :is(pre, code, kbd)`, `blockquote`, `a:any-link`. Ensure `pre` has `box-sizing: border-box; max-width: 100%; overflow: auto;` so long code blocks never push horizontal scroll. Topic Markdown quotes are `.topic_content > .markdown_body > blockquote` (the topic fixture includes one). V2EX only draws the quote bar on `.reply_content .markdown_body blockquote` and `.payload > .markdown_body blockquote`, so set `border-inline-start` width and style yourself and reset the browser's 40px side margins. Changing only `border-inline-start-color` leaves the topic quote looking like an indented paragraph.
 - **Topic actions & subtles**: `#Wrapper :is(.topic_buttons, .cell.buttons, .inner.buttons)`, `#Wrapper .subtle`, `#Wrapper :is(.page_normal, .page_current)`.
 
 ### Threaded Replies (楼中楼)

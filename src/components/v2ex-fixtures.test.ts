@@ -19,6 +19,7 @@ describe('V2EX 真实快照（首页 / 帖子详情 / 设置页）', () => {
   test('帖子详情保留主题内容与精简楼中楼回复', () => {
     const topic = fixture('v2ex-topic')
     expect(topic.querySelector('.topic_content')).not.toBeNull()
+    expect(topic.querySelector('.topic_content > .markdown_body > blockquote > p')?.textContent).toContain('把视线留在正文上')
     const replies = topic.querySelectorAll('.reply_content')
     expect(replies.length).toBeGreaterThanOrEqual(20)
     expect(replies.length).toBeLessThanOrEqual(30)
