@@ -82,6 +82,35 @@ Use `:root:root` to beat V2EX's base `:root` rules cleanly without spamming `!im
 | Cards & rows | `#Wrapper .box`, `#Top .box`, `#Wrapper .box > :is(.cell, .inner, .header, .subtle)`, `#Rightbar .box > :is(.cell, .inner, .header)` | Always neutralize empty boxes: `#Wrapper .box:empty, #Wrapper #pro-campaign-container:not(:has(> *)) { border: 0 !important; }`. **Do not** overwrite inline padding on threaded reply rows: exclude `.reply-threads-d > .cell[data-depth]` and `.reply-threads-f.reply-lines-on > .cell[data-reply-id]` so reply tree connector lines stay aligned. |
 | Sidebar balance & CTA | `#Wrapper .balance_area`, `#Rightbar .box:has(a.super.button[href="/signup"])` | Keep `.balance_area` `white-space: nowrap; font-variant-numeric: tabular-nums;`. |
 
+### Node-Injected Inline CSS (`/go/muse` 等)
+
+Some node pages inject their own `<style>` **inside `<body>`**, after V2EX's custom CSS slot in `<head>`. For example `/go/muse` injects `#Top { background: #000 }`, `a:link, a:visited, a:active { color: #3399cc }`, `.box, .cell_ops { background-color: rgba(0,0,0,.8); color: #fff; border: 2px solid rgba(0,0,0,.9) }`, `.box .cell, .box .header { border-bottom: 1px solid rgba(0,0,0,.8) }`, `.topic_content, .reply_content { color: #f0f0f0 }`, `.fade` / `.snow` colors, `.mll, .mlt, .sll`, `.outdated`, `#Wrapper` background, and node-header colors. Theme rules live in `<head>`, so even if the imported theme stylesheet is fetched later, its rules are earlier in document order; equal-specificity node rules later in `<body>` win the cascade. Guard the generic surfaces with a slight specificity bump (keep theme-specific `#Wrapper ...` rules higher so they still win):
+
+```css
+body a:link, body a:visited, body a:active { color: var(--link-color); }
+body a:hover { color: var(--link-hover-color); }
+body :is(.snow, .fade) { color: var(--color-fade); }
+body .box, body .cell_ops {
+  border: 0; border-bottom: 1px solid var(--box-border-color);
+  background-color: var(--box-background-color);
+  color: var(--box-foreground-color);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body .cell_ops { background-color: var(--box-background-alt-color); }
+body .box .cell, body .box .header { border-bottom-color: var(--box-border-color); }
+body :is(.topic_content, .reply_content) { color: var(--box-foreground-color); }
+body .outdated {
+  border-left-color: var(--box-border-color); border-bottom-color: var(--box-border-color);
+  background-color: var(--box-background-alt-color); color: var(--color-gray);
+}
+body :is(.mll, .mlt, .sll) {
+  border-color: var(--box-border-hover-color);
+  background-color: var(--box-background-color); color: var(--box-foreground-color);
+}
+```
+
+Also give the top-bar surface rule higher specificity than `#Top` (e.g. `:root :is(#Top, #site-header, #Bottom)`) or keep `!important` on its background, and keep `#Wrapper` background with `!important`. If a theme intentionally sets a low-specificity generic `a:any-link` color (e.g. Matrix TUI), use `body a:any-link` so it still outranks the guard.
+
 ## 3. Home Scene (`home`)
 
 - **Primary & secondary tabs**: `#Wrapper #Tabs`, `#Tabs a.tab:any-link`, `#Tabs a.tab_current:any-link`, `#Wrapper #SecondaryTabs`, `#SecondaryTabs a`.

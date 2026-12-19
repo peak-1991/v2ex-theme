@@ -5,6 +5,46 @@
  * 字体由 Google Fonts 提供，加载失败时使用系统字体。
  */
 
+/* V2EX 节点（如 /go/muse）会在页面中后部注入自己的内联样式，
+   这里用略高一级的优先级防守，避免节点样式穿透主题；主题自身更高优先级规则仍会胜出。 */
+body a:link,
+body a:visited,
+body a:active { color: var(--link-color); }
+body a:hover { color: var(--link-hover-color); }
+body :is(.snow, .fade) { color: var(--color-fade); }
+body .box,
+body .cell_ops {
+  border: 0;
+  border-bottom: 1px solid var(--box-border-color);
+  background-color: var(--box-background-color);
+  color: var(--box-foreground-color);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body .cell_ops { background-color: var(--box-background-alt-color); }
+body .box .cell,
+body .box .header { border-bottom-color: var(--box-border-color); }
+body :is(.topic_content, .reply_content) { color: var(--box-foreground-color); }
+body .outdated {
+  border-left-color: var(--box-border-color);
+  border-bottom-color: var(--box-border-color);
+  background-color: var(--box-background-alt-color);
+  color: var(--color-gray);
+}
+body :is(.mll, .mlt, .sll) {
+  border-color: var(--box-border-hover-color);
+  background-color: var(--box-background-color);
+  color: var(--box-foreground-color);
+}
+body a.op:link,
+body a.op:visited,
+body a.op:active { background-color: transparent; }
+body .node-header > .page-content-header {
+  background-color: var(--box-background-color);
+  color: var(--box-foreground-color);
+}
+body .node-header > .page-content-header a { color: var(--link-color); }
+
 @font-face {
   font-family: "V2EX Poppins";
   src: url("https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2") format("woff2");
@@ -111,7 +151,7 @@ body { min-width: 0 !important; font-family: var(--vc-ui) !important; }
 #Main { margin-inline: 0 290px; }
 #Rightbar { width: 266px; margin-inline: 0; }
 
-#Top, #site-header, #Bottom {
+:root :is(#Top, #site-header, #Bottom) {
   box-sizing: border-box;
   background: var(--vc-canvas);
   border-color: var(--vc-line);
